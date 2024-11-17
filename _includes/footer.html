@@ -1,0 +1,38 @@
+<footer class="site-footer h-card">
+  <data class="u-url" href="{{ "/" | relative_url }}"></data>
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col">
+
+        <div class="footer-item">{{ site.author.name | escape }}
+
+          - <a rel="me" href="https://www.linkedin.com/in/ritvik-vanukuru" target="_blank" title="linkedin">
+            LinkedIn
+          </a>
+
+        </div>
+        <div class="footer-item">Made with ⚽ from Hyderabad, India</div>
+      <!-- {%- if site.author %}
+        <ul class="contact-list">
+          
+          {% if site.author.name -%}
+            <li class="p-name">{{ site.author.name | escape }}</li>
+            <li>Made with ⚽ from Hyderabad, India</li>
+          {% endif -%}
+        </ul>
+      {%- endif %} -->
+      </div>
+      <!-- <div class="footer-col">
+        <p style="text-align: right;">{{ site.description | escape }}</p>
+      </div> -->
+    </div>
+
+    <div class="social-links">
+      {%- include social.html -%}
+    </div>
+
+  </div>
+
+</footer>

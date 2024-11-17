@@ -1,0 +1,107 @@
+---
+layout: base
+---
+
+<div class="home">
+  {%- if page.title -%}
+    <h1 class="page-heading">{{ page.title }}</h1>
+  {%- endif -%}
+
+  <div class="container">
+    <!-- Image -->
+    <img src="/assets/img/work.png" alt="Person" class="person-image" id="personImage">
+    
+    <!-- Toggle Switch -->
+    <div class="toggle-switch">
+      <label class="switch">
+        <input type="checkbox" id="modeToggle">
+        <span class="slider"></span>
+      </label>
+      <div class="toggle-labels">
+        <span id="labelWork" class="active-label">Work</span>
+        <span id="labelPlay">Play</span>
+      </div>
+    </div>
+
+
+  </div>
+
+      <!-- Content -->
+      <div class="content" id="contentText">
+        Hello there! My name is Ritvik. I am an undergraduate student in the Department of Management Studies (DoMS) at NALSAR University of Law.
+      </div>
+
+  {{ content }}
+</div>
+
+<script>
+
+const personImage = document.getElementById("personImage");
+const contentText = document.getElementById("contentText");
+const modeToggle = document.getElementById("modeToggle");
+const labelWork = document.getElementById("labelWork");
+const labelPlay = document.getElementById("labelPlay");
+
+// Data for work and play modes
+const workContent = {
+  image: "/assets/img/work.png",
+  text: "Hello there! My name is Ritvik. I am an undergraduate student in the Department of Management Studies (DoMS) at NALSAR University of Law.",
+};
+
+const playContent = {
+  image: "/assets/img/play.png",
+  text: "Hello there! My name is Ritvik. I am the first-team striker for the NALSAR football team, where I wear the number 28.",
+};
+
+// Function to toggle mode
+function toggleMode() {
+  const isWorkMode = !modeToggle.checked; // Work mode is default (unchecked)
+
+  const newContent = isWorkMode ? workContent : playContent;
+
+  // Animate image flip effect
+  gsap.to(personImage, {
+    rotationY: 90,
+    duration: 0.3,
+    ease: "sine.in",
+    onComplete: () => {
+      personImage.src = newContent.image;
+      gsap.to(personImage, {
+        rotationY: 0,
+        duration: 0.6,
+        ease: "circ.easeInOut",
+      });
+    },
+  });
+
+  // Animate text fade-out, change, and fade-in
+  gsap.to(contentText, {
+    opacity: 0,
+    duration: 0.3,
+    ease: "Power1.easeOut",
+    onComplete: () => {
+      contentText.textContent = newContent.text;
+      gsap.to(contentText, {
+        opacity: 1,
+        duration: 0.5,
+        ease: "Power1.easeIn",
+      });
+    },
+  });
+
+  // Update labels
+  if (isWorkMode) {
+    labelWork.classList.add("active-label");
+    labelPlay.classList.remove("active-label");
+  } else {
+    labelPlay.classList.add("active-label");
+    labelWork.classList.remove("active-label");
+  }
+}
+
+// Event listener for toggle switch
+modeToggle.addEventListener("change", toggleMode);
+
+
+
+</script>
